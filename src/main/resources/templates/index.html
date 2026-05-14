@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodTravel India – Travel Based on Your Mood</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .hero-bg {
+            background-image:
+                linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 40%, rgba(0,0,0,0.7) 100%),
+                url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600');
+            background-size: cover;
+            background-position: center 40%;
+            min-height: 100vh;
+        }
+        .glass-nav {
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .glass-card {
+            background: rgba(255,255,255,0.07);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: all 0.3s;
+        }
+        .glass-card:hover { transform: translateY(-6px); background: rgba(255,255,255,0.12); }
+        .mood-btn {
+            transition: all 0.25s;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        .mood-btn:hover { transform: scale(1.08); border-color: rgba(249,115,22,0.7); }
+        .btn-primary { background: linear-gradient(135deg, #f97316, #dc2626); transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,0.45); }
+        .dest-img { height: 200px; object-fit: cover; transition: transform 0.4s; }
+        .dest-card:hover .dest-img { transform: scale(1.05); }
+        @keyframes fadeUp { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+        .fade-up-1 { animation: fadeUp 0.8s ease 0.1s forwards; opacity:0; }
+        .fade-up-2 { animation: fadeUp 0.8s ease 0.3s forwards; opacity:0; }
+        .fade-up-3 { animation: fadeUp 0.8s ease 0.5s forwards; opacity:0; }
+        section { scroll-margin-top: 80px; }
+    </style>
+</head>
+<body class="bg-gray-950 text-white">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="glass-nav fixed top-0 w-full z-50 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2">
+            <span class="text-2xl">🇮🇳</span>
+            <span class="font-display text-xl font-bold text-white">MoodTravel<span class="text-orange-400"> India</span></span>
+        </a>
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+            <a href="/" class="text-orange-400">Home</a>
+            <a href="/destinations" class="text-white/70 hover:text-white transition-colors">Destinations</a>
+            <a href="/hidden-gems" class="text-white/70 hover:text-white transition-colors">Hidden Gems</a>
+            <a href="/planner" class="text-white/70 hover:text-white transition-colors">Trip Planner</a>
+            <span sec:authorize="isAuthenticated()">
+                <a href="/dashboard" class="text-white/70 hover:text-white transition-colors">Dashboard</a>
+            </span>
+        </div>
+        <div class="flex items-center gap-3">
+            <span sec:authorize="isAnonymous()">
+                <a href="/login" class="text-white/70 hover:text-white text-sm transition-colors">Login</a>
+                <a href="/register" class="btn-primary text-white text-sm px-5 py-2 rounded-full font-medium ml-2">Get Started</a>
+            </span>
+            <span sec:authorize="isAuthenticated()">
+                <span class="text-white/60 text-sm mr-2">Hi, <span sec:authentication="name"></span>!</span>
+                <a href="/logout" class="bg-white/10 hover:bg-white/20 text-white text-sm px-4 py-2 rounded-full transition-colors">Logout</a>
+            </span>
+        </div>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero-bg flex items-center justify-center text-center px-4 pt-20" id="hero">
+    <div class="max-w-4xl py-32">
+        <div class="fade-up-1">
+            <span class="bg-orange-500/20 border border-orange-400/30 text-orange-300 text-xs px-4 py-1.5 rounded-full uppercase tracking-widest">
+                🌟 AI-Powered India Travel
+            </span>
+        </div>
+        <h1 class="font-display text-5xl md:text-7xl text-white font-bold mt-6 leading-tight fade-up-2">
+            Travel India Based<br><em class="text-orange-400">on Your Mood</em>
+        </h1>
+        <p class="text-white/70 text-lg md:text-xl mt-6 max-w-2xl mx-auto fade-up-3">
+            Discover India's most breathtaking destinations using intelligent mood-based travel planning. 
+            From Himalayan peaks to tropical backwaters — your perfect trip awaits.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mt-10 fade-up-3">
+            <a href="/planner" class="btn-primary text-white font-semibold px-8 py-4 rounded-full text-base">
+                ✈️ Plan My Trip
+            </a>
+            <a href="/destinations" class="bg-white/10 border border-white/20 hover:bg-white/20 text-white font-medium px-8 py-4 rounded-full text-base transition-all">
+                🗺️ Explore Destinations
+            </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="flex gap-10 justify-center mt-16 fade-up-3">
+            <div>
+                <p class="text-3xl font-bold text-orange-400">20+</p>
+                <p class="text-white/50 text-xs uppercase tracking-wider">Destinations</p>
+            </div>
+            <div class="border-l border-white/10 pl-10">
+                <p class="text-3xl font-bold text-orange-400">6</p>
+                <p class="text-white/50 text-xs uppercase tracking-wider">Mood Types</p>
+            </div>
+            <div class="border-l border-white/10 pl-10">
+                <p class="text-3xl font-bold text-orange-400">5+</p>
+                <p class="text-white/50 text-xs uppercase tracking-wider">Hidden Gems</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MOOD FINDER ===== -->
+<section class="py-24 px-4 bg-gray-900" id="mood">
+    <div class="max-w-5xl mx-auto text-center">
+        <span class="text-orange-400 text-xs uppercase tracking-widest font-medium">Mood-Based Discovery</span>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mt-3 mb-4">How Are You Feeling Today?</h2>
+        <p class="text-white/60 text-base max-w-xl mx-auto mb-12">
+            Choose your current vibe and we'll find the perfect Indian destination for you.
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+            <a href="/destinations?mood=relaxed" class="mood-btn glass-card rounded-2xl p-5 cursor-pointer text-center">
+                <div class="text-4xl mb-2">😌</div>
+                <p class="text-white font-medium text-sm">Relaxed</p>
+                <p class="text-white/40 text-xs mt-1">Kerala, Munnar</p>
+            </a>
+            <a href="/destinations?mood=adventure" class="mood-btn glass-card rounded-2xl p-5 cursor-pointer text-center">
+                <div class="text-4xl mb-2">🏔️</div>
+                <p class="text-white font-medium text-sm">Adventure</p>
+                <p class="text-white/40 text-xs mt-1">Ladakh, Rishikesh</p>
+            </a>
+            <a href="/destinations?mood=romantic" class="mood-btn glass-card rounded-2xl p-5 cursor-pointer text-center">
+                <div class="text-4xl mb-2">💕</div>
+                <p class="text-white font-medium text-sm">Romantic</p>
+                <p class="text-white/40 text-xs mt-1">Udaipur, Andaman</p>
+            </a>
+            <a href="/destinations?mood=nature" class="mood-btn glass-card rounded-2xl p-5 cursor-pointer text-center">
+                <div class="text-4xl mb-2">🌿</div>
+                <p class="text-white font-medium text-sm">Nature</p>
+                <p class="text-white/40 text-xs mt-1">Darjeeling, Coorg</p>
+            </a>
+            <a href="/destinations?mood=culture" class="mood-btn glass-card rounded-2xl p-5 cursor-pointer text-center">
+                <div class="text-4xl mb-2">🏛️</div>
+                <p class="text-white font-medium text-sm">Culture</p>
+                <p class="text-white/40 text-xs mt-1">Jaipur, Hampi</p>
+            </a>
+            <a href="/destinations?mood=party" class="mood-btn glass-card rounded-2xl p-5 cursor-pointer text-center">
+                <div class="text-4xl mb-2">🎉</div>
+                <p class="text-white font-medium text-sm">Party</p>
+                <p class="text-white/40 text-xs mt-1">Goa, Gokarna</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FEATURED DESTINATIONS ===== -->
+<section class="py-24 px-4 bg-gray-950" id="destinations">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-orange-400 text-xs uppercase tracking-widest font-medium">Popular Places</span>
+            <h2 class="font-display text-4xl md:text-5xl font-bold mt-3 mb-3">Featured Destinations</h2>
+            <p class="text-white/60">Hand-picked gems from across incredible India</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div th:each="dest : ${featured}" class="dest-card glass-card rounded-2xl overflow-hidden group">
+                <div class="overflow-hidden">
+                    <img class="dest-img w-full" th:src="${dest.imageUrl}"
+                         th:alt="${dest.name}" loading="lazy"
+                         onerror="this.src='https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800'"/>
+                </div>
+                <div class="p-5">
+                    <div class="flex items-start justify-between mb-2">
+                        <div>
+                            <h3 class="text-white font-semibold text-lg" th:text="${dest.name}">Destination</h3>
+                            <p class="text-orange-400 text-xs" th:text="${dest.state}">State</p>
+                        </div>
+                        <span th:if="${dest.hiddenGem}"
+                              class="bg-purple-500/20 text-purple-300 text-xs px-2 py-1 rounded-full">💎 Gem</span>
+                    </div>
+                    <p class="text-white/60 text-sm leading-relaxed mb-4 line-clamp-2"
+                       th:text="${dest.description}">Description</p>
+                    <div class="flex items-center justify-between text-xs text-white/40 mb-4">
+                        <span>🗓 <span th:text="${dest.bestTime}"></span></span>
+                        <span>💰 <span th:text="${dest.budgetRange}"></span></span>
+                    </div>
+                    <a th:href="@{/planner(destination=${dest.name})}"
+                       class="btn-primary block text-center text-white text-xs font-medium py-2.5 rounded-xl">
+                        Plan This Trip →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-10">
+            <a href="/destinations" class="bg-white/10 border border-white/20 hover:bg-white/20 text-white px-8 py-3 rounded-full text-sm font-medium transition-all">
+                View All 20+ Destinations →
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="py-24 px-4 bg-gray-900">
+    <div class="max-w-5xl mx-auto text-center">
+        <span class="text-orange-400 text-xs uppercase tracking-widest font-medium">Simple Process</span>
+        <h2 class="font-display text-4xl font-bold mt-3 mb-14">Plan Your Dream India Trip in 3 Steps</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-card rounded-2xl p-8 text-center">
+                <div class="w-16 h-16 bg-orange-500/20 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">😊</div>
+                <h3 class="font-semibold text-lg mb-2">Choose Your Mood</h3>
+                <p class="text-white/50 text-sm">Select how you're feeling — adventure, relaxed, romantic, and more.</p>
+            </div>
+            <div class="glass-card rounded-2xl p-8 text-center">
+                <div class="w-16 h-16 bg-orange-500/20 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">🗺️</div>
+                <h3 class="font-semibold text-lg mb-2">Get Recommendations</h3>
+                <p class="text-white/50 text-sm">Our AI engine matches your mood to the best Indian destinations.</p>
+            </div>
+            <div class="glass-card rounded-2xl p-8 text-center">
+                <div class="w-16 h-16 bg-orange-500/20 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">✈️</div>
+                <h3 class="font-semibold text-lg mb-2">Get Your Itinerary</h3>
+                <p class="text-white/50 text-sm">Receive a day-by-day personalised itinerary and start packing.</p>
+            </div>
+        </div>
+
+        <div class="mt-12">
+            <a href="/planner" class="btn-primary text-white font-semibold px-10 py-4 rounded-full text-base">
+                🚀 Start Planning Now
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-black/50 border-t border-white/10 py-10 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+            <span class="text-xl">🇮🇳</span>
+            <span class="font-display text-lg font-bold text-white">MoodTravel India</span>
+        </div>
+        <p class="text-white/40 text-xs">© 2025 MoodTravel India · All destinations within India only</p>
+        <div class="flex gap-4 text-white/40 text-xs">
+            <a href="/destinations" class="hover:text-white transition-colors">Destinations</a>
+            <a href="/hidden-gems" class="hover:text-white transition-colors">Hidden Gems</a>
+            <a href="/planner" class="hover:text-white transition-colors">Planner</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

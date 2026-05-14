@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login – MoodTravel India</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .glass {
+            background: rgba(255,255,255,0.10);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+        .hero-bg {
+            background-image:
+                linear-gradient(135deg, rgba(15,30,60,0.75) 0%, rgba(180,80,20,0.55) 100%),
+                url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600');
+            background-size: cover;
+            background-position: center;
+        }
+        input:-webkit-autofill {
+            -webkit-box-shadow: 0 0 0 1000px rgba(255,255,255,0.05) inset !important;
+            -webkit-text-fill-color: white !important;
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #f97316, #dc2626);
+            transition: all 0.3s;
+        }
+        .btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,0.4); }
+        @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+        .fade-up { animation: fadeUp 0.7s ease forwards; }
+    </style>
+</head>
+<body class="hero-bg min-h-screen flex items-center justify-center p-4">
+
+    <!-- Decorative orbs -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+        <div class="absolute top-20 left-10 w-64 h-64 bg-orange-500 opacity-10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-red-700 opacity-10 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="w-full max-w-md fade-up" style="animation-delay:0.1s">
+
+        <!-- Logo -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center gap-2 mb-2">
+                <span class="text-3xl">🇮🇳</span>
+                <h1 class="font-display text-3xl text-white font-bold">MoodTravel India</h1>
+            </div>
+            <p class="text-orange-200 text-sm">Discover India's most beautiful destinations</p>
+        </div>
+
+        <!-- Glass Card -->
+        <div class="glass rounded-3xl p-8 shadow-2xl">
+            <h2 class="text-white text-2xl font-semibold mb-1">Welcome back</h2>
+            <p class="text-white/60 text-sm mb-6">Sign in to continue your journey</p>
+
+            <!-- Alerts -->
+            <div th:if="${errorMsg}" class="bg-red-500/20 border border-red-400/40 text-red-200 rounded-xl px-4 py-3 mb-4 text-sm">
+                ⚠️ <span th:text="${errorMsg}"></span>
+            </div>
+            <div th:if="${logoutMsg}" class="bg-green-500/20 border border-green-400/40 text-green-200 rounded-xl px-4 py-3 mb-4 text-sm">
+                ✅ <span th:text="${logoutMsg}"></span>
+            </div>
+            <div th:if="${param.error}" th:unless="${errorMsg}" class="bg-red-500/20 border border-red-400/40 text-red-200 rounded-xl px-4 py-3 mb-4 text-sm">
+                ⚠️ Invalid email or password.
+            </div>
+
+            <!-- Login Form -->
+            <form th:action="@{/login}" method="post" class="space-y-4">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                <div>
+                    <label class="block text-white/70 text-xs font-medium mb-1 uppercase tracking-wider">Email Address</label>
+                    <input type="email" name="email" required placeholder="you@example.com"
+                        class="w-full bg-white/10 border border-white/20 text-white placeholder-white/30
+                               rounded-xl px-4 py-3 focus:outline-none focus:border-orange-400 focus:bg-white/15
+                               transition-all text-sm" />
+                </div>
+
+                <div>
+                    <label class="block text-white/70 text-xs font-medium mb-1 uppercase tracking-wider">Password</label>
+                    <div class="relative">
+                        <input type="password" name="password" id="pwd" required placeholder="••••••••"
+                            class="w-full bg-white/10 border border-white/20 text-white placeholder-white/30
+                                   rounded-xl px-4 py-3 focus:outline-none focus:border-orange-400 focus:bg-white/15
+                                   transition-all text-sm pr-12" />
+                        <button type="button" onclick="togglePwd()" class="absolute right-3 top-1/2 -translate-y-1/2 text-white/50 hover:text-white text-lg">👁</button>
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="btn-gradient w-full text-white font-semibold py-3 rounded-xl text-sm tracking-wide mt-2">
+                    Sign In to MoodTravel →
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-white/50 text-sm">
+                    New to MoodTravel?
+                    <a href="/register" class="text-orange-300 hover:text-orange-200 font-medium ml-1">Create account</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Back to home -->
+        <div class="text-center mt-4">
+            <a href="/" class="text-white/40 hover:text-white/70 text-xs transition-colors">← Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        function togglePwd() {
+            const p = document.getElementById('pwd');
+            p.type = p.type === 'password' ? 'text' : 'password';
+        }
+    </script>
+</body>
+</html>

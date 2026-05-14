@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidden Gems – MoodTravel India</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .glass-nav { background: rgba(15,20,30,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .gem-card { background: rgba(139,92,246,0.06); border: 1px solid rgba(139,92,246,0.2); transition: all 0.3s; }
+        .gem-card:hover { transform: translateY(-6px); background: rgba(139,92,246,0.12); border-color: rgba(139,92,246,0.4); box-shadow: 0 20px 40px rgba(139,92,246,0.15); }
+        .gem-img { height: 220px; object-fit: cover; transition: transform 0.4s; }
+        .gem-card:hover .gem-img { transform: scale(1.05); }
+        .btn-primary { background: linear-gradient(135deg, #f97316, #dc2626); transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,0.4); }
+        .hero-gems {
+            background: linear-gradient(135deg, rgba(88,28,135,0.8), rgba(15,20,30,0.9)),
+                        url('https://images.unsplash.com/photo-1597843819547-6aee7b7cf5ac?w=1600');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-white min-h-screen">
+
+<!-- NAVBAR -->
+<nav class="glass-nav fixed top-0 w-full z-50 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2">
+            <span class="text-xl">🇮🇳</span>
+            <span class="font-display text-lg font-bold">MoodTravel<span class="text-orange-400"> India</span></span>
+        </a>
+        <div class="hidden md:flex items-center gap-5 text-sm font-medium">
+            <a href="/" class="text-white/60 hover:text-white transition-colors">Home</a>
+            <a href="/destinations" class="text-white/60 hover:text-white transition-colors">Destinations</a>
+            <a href="/hidden-gems" class="text-purple-400">Hidden Gems</a>
+            <a href="/planner" class="text-white/60 hover:text-white transition-colors">Trip Planner</a>
+            <span sec:authorize="isAuthenticated()">
+                <a href="/dashboard" class="text-white/60 hover:text-white transition-colors">Dashboard</a>
+            </span>
+        </div>
+        <div>
+            <span sec:authorize="isAnonymous()">
+                <a href="/login" class="text-white/60 hover:text-white text-sm">Login</a>
+                <a href="/register" class="btn-primary text-white text-sm px-4 py-2 rounded-full font-medium ml-2">Join Free</a>
+            </span>
+            <span sec:authorize="isAuthenticated()">
+                <a href="/logout" class="bg-white/10 hover:bg-white/20 text-white text-sm px-4 py-2 rounded-full transition-colors">Logout</a>
+            </span>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-gems pt-32 pb-16 px-4 text-center">
+    <div class="max-w-3xl mx-auto">
+        <span class="bg-purple-500/20 border border-purple-400/30 text-purple-300 text-xs px-4 py-1.5 rounded-full uppercase tracking-widest">
+            Off the Beaten Path
+        </span>
+        <h1 class="font-display text-5xl md:text-6xl font-bold mt-5 mb-4">
+            Hidden <em class="text-purple-400">Gems</em> of India
+        </h1>
+        <p class="text-white/70 text-lg max-w-xl mx-auto">
+            These breathtaking destinations remain India's best-kept secrets — 
+            raw, authentic, and gloriously uncrowded.
+        </p>
+    </div>
+</section>
+
+<!-- GEMS GRID -->
+<main class="max-w-7xl mx-auto px-4 py-16">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div th:each="gem : ${gems}" class="gem-card rounded-2xl overflow-hidden">
+            <div class="overflow-hidden relative">
+                <img class="gem-img w-full" th:src="${gem.imageUrl}" th:alt="${gem.name}" loading="lazy"
+                     onerror="this.src='https://images.unsplash.com/photo-1566402441629-2b86d7d58a47?w=800'"/>
+                <div class="absolute top-3 right-3 bg-purple-600/80 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">
+                    💎 Hidden Gem
+                </div>
+            </div>
+            <div class="p-6">
+                <h3 class="text-white font-bold text-xl mb-0.5" th:text="${gem.name}"></h3>
+                <p class="text-purple-400 text-xs mb-3" th:text="${gem.state}"></p>
+                <p class="text-white/65 text-sm leading-relaxed mb-4" th:text="${gem.description}"></p>
+
+                <!-- Activities -->
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                    <span th:each="act : ${gem.activities}"
+                          class="bg-purple-500/15 text-purple-300 text-xs px-2.5 py-0.5 rounded-full"
+                          th:text="${act}"></span>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-white/40 mb-4 pt-3 border-t border-white/10">
+                    <span>🗓 <span th:text="${gem.bestTime}"></span></span>
+                    <span class="text-green-400 font-medium" th:text="${gem.budgetRange}"></span>
+                </div>
+
+                <a th:href="@{/planner(destination=${gem.name})}"
+                   class="btn-primary block text-center text-white text-sm font-semibold py-3 rounded-xl">
+                    Plan This Hidden Adventure →
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-16 bg-gradient-to-r from-purple-900/30 to-orange-900/30 border border-white/10 rounded-2xl p-12">
+        <h2 class="font-display text-3xl font-bold mb-3">Ready to Explore India Off the Beaten Path?</h2>
+        <p class="text-white/60 mb-7">Plan your hidden gem adventure with our AI-powered trip planner</p>
+        <a href="/planner" class="btn-primary text-white font-semibold px-10 py-4 rounded-full text-base">
+            ✈️ Plan My Hidden Gem Trip
+        </a>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-black/40 border-t border-white/10 py-8 px-4 text-center">
+    <p class="text-white/30 text-xs">© 2025 MoodTravel India · All destinations within India 🇮🇳</p>
+</footer>
+
+</body>
+</html>

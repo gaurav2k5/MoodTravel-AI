@@ -1,0 +1,17 @@
+target/
+.idea/
+.vscode/
+*.iml
+*.log
+.DS_Store
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
+
+# H2 Database
+*.mv.db
+*.trace.db
+
+# Environment
+.env
+application-secret.properties

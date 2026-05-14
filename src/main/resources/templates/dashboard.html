@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard – MoodTravel India</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .glass-nav { background: rgba(15,20,30,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .glass-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10); }
+        .stat-card { background: linear-gradient(135deg, rgba(249,115,22,0.15), rgba(220,38,38,0.10)); border: 1px solid rgba(249,115,22,0.2); }
+        .trip-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); transition: all 0.3s; }
+        .trip-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(249,115,22,0.3); }
+        .btn-primary { background: linear-gradient(135deg, #f97316, #dc2626); transition: all 0.3s; }
+        .itinerary-preview { white-space: pre-wrap; font-size: 0.7rem; line-height: 1.6; max-height: 200px; overflow-y: auto; }
+        .itinerary-preview::-webkit-scrollbar { width: 4px; }
+        .itinerary-preview::-webkit-scrollbar-thumb { background: rgba(249,115,22,0.4); border-radius: 2px; }
+    </style>
+</head>
+<body class="bg-gray-950 text-white min-h-screen">
+
+<!-- NAVBAR -->
+<nav class="glass-nav fixed top-0 w-full z-50 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2">
+            <span class="text-xl">🇮🇳</span>
+            <span class="font-display text-lg font-bold">MoodTravel<span class="text-orange-400"> India</span></span>
+        </a>
+        <div class="hidden md:flex items-center gap-5 text-sm font-medium">
+            <a href="/" class="text-white/60 hover:text-white transition-colors">Home</a>
+            <a href="/destinations" class="text-white/60 hover:text-white transition-colors">Destinations</a>
+            <a href="/hidden-gems" class="text-white/60 hover:text-white transition-colors">Hidden Gems</a>
+            <a href="/planner" class="text-white/60 hover:text-white transition-colors">Trip Planner</a>
+            <a href="/dashboard" class="text-orange-400">Dashboard</a>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="text-white/50 text-sm" th:text="'Hi, ' + ${user.fullName} + '!'"></span>
+            <a href="/logout" class="bg-white/10 hover:bg-white/20 text-white text-sm px-4 py-2 rounded-full transition-colors">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<main class="pt-28 pb-16 px-4">
+    <div class="max-w-6xl mx-auto">
+
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-4">
+            <div>
+                <h1 class="font-display text-3xl md:text-4xl font-bold">
+                    Welcome back, <span class="text-orange-400" th:text="${user.fullName.split(' ')[0]}">Traveller</span>!
+                </h1>
+                <p class="text-white/50 mt-1 text-sm">Manage your India trips and explore new destinations</p>
+            </div>
+            <a href="/planner" class="btn-primary text-white text-sm font-semibold px-6 py-3 rounded-xl self-start">
+                ✈️ Plan New Trip
+            </a>
+        </div>
+
+        <!-- Alerts -->
+        <div th:if="${success}" class="bg-green-500/15 border border-green-500/30 text-green-300 rounded-xl px-5 py-3 mb-6 text-sm">
+            ✅ <span th:text="${success}"></span>
+        </div>
+        <div th:if="${error}" class="bg-red-500/15 border border-red-500/30 text-red-300 rounded-xl px-5 py-3 mb-6 text-sm">
+            ⚠️ <span th:text="${error}"></span>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+            <div class="stat-card rounded-2xl p-5 text-center">
+                <p class="text-3xl font-bold text-orange-400" th:text="${tripCount}">0</p>
+                <p class="text-white/50 text-xs mt-1">Saved Trips</p>
+            </div>
+            <div class="glass-card rounded-2xl p-5 text-center">
+                <p class="text-3xl font-bold text-white">20+</p>
+                <p class="text-white/50 text-xs mt-1">Destinations</p>
+            </div>
+            <div class="glass-card rounded-2xl p-5 text-center">
+                <p class="text-3xl font-bold text-white">5</p>
+                <p class="text-white/50 text-xs mt-1">Hidden Gems</p>
+            </div>
+            <div class="glass-card rounded-2xl p-5 text-center">
+                <p class="text-3xl font-bold text-white">🇮🇳</p>
+                <p class="text-white/50 text-xs mt-1">India Only</p>
+            </div>
+        </div>
+
+        <!-- Saved Trips Section -->
+        <div class="mb-6 flex items-center justify-between">
+            <h2 class="font-display text-2xl font-semibold">Saved Trips</h2>
+            <a href="/planner" class="text-orange-400 text-sm hover:text-orange-300">+ New Trip</a>
+        </div>
+
+        <!-- Empty state -->
+        <div th:if="${#lists.isEmpty(trips)}" class="glass-card rounded-2xl p-16 text-center">
+            <div class="text-5xl mb-4">🗺️</div>
+            <h3 class="text-xl font-semibold mb-2">No trips saved yet</h3>
+            <p class="text-white/50 text-sm mb-6">Plan your first India adventure and save it here!</p>
+            <a href="/planner" class="btn-primary text-white font-semibold px-8 py-3 rounded-xl text-sm">
+                Plan My First Trip →
+            </a>
+        </div>
+
+        <!-- Trip Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5" th:unless="${#lists.isEmpty(trips)}">
+            <div th:each="trip : ${trips}" class="trip-card rounded-2xl p-5">
+                <div class="flex items-start justify-between mb-3">
+                    <div>
+                        <h3 class="text-white font-semibold text-base" th:text="${trip.destination}"></h3>
+                        <div class="flex items-center gap-2 mt-1 flex-wrap">
+                            <span class="bg-orange-500/15 text-orange-400 text-xs px-2 py-0.5 rounded-full"
+                                  th:text="${trip.days + ' days'}"></span>
+                            <span class="bg-white/10 text-white/60 text-xs px-2 py-0.5 rounded-full"
+                                  th:text="${trip.budget + ' budget'}"></span>
+                            <span th:if="${trip.mood != null and !trip.mood.isEmpty()}"
+                                  class="bg-purple-500/15 text-purple-300 text-xs px-2 py-0.5 rounded-full"
+                                  th:text="${trip.mood}"></span>
+                        </div>
+                    </div>
+                    <form th:action="@{/dashboard/delete-trip/{id}(id=${trip.id})}" method="post"
+                          onsubmit="return confirm('Delete this trip?')">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                        <button type="submit"
+                                class="text-red-400/60 hover:text-red-400 text-xs bg-red-500/10 hover:bg-red-500/20 px-3 py-1.5 rounded-lg transition-all">
+                            🗑 Delete
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Itinerary preview -->
+                <div class="bg-black/30 rounded-xl p-4 mt-3">
+                    <p class="text-white/40 text-xs uppercase tracking-wider mb-2">Itinerary Preview</p>
+                    <div class="itinerary-preview text-white/65" th:text="${trip.itinerary}"></div>
+                </div>
+
+                <div class="mt-3 flex items-center justify-between">
+                    <p class="text-white/30 text-xs"
+                       th:text="'Planned on ' + ${#temporals.format(trip.createdAt, 'dd MMM yyyy')}"></p>
+                    <a th:href="@{/planner(destination=${trip.destination})}"
+                       class="text-orange-400 hover:text-orange-300 text-xs transition-colors">
+                        Re-plan →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="mt-12">
+            <h2 class="font-display text-2xl font-semibold mb-5">Quick Actions</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <a href="/destinations" class="glass-card rounded-2xl p-5 hover:border-orange-500/30 transition-all group">
+                    <div class="text-3xl mb-2">🗺️</div>
+                    <h3 class="font-medium mb-1">Explore Destinations</h3>
+                    <p class="text-white/40 text-xs">Browse all 20+ Indian destinations</p>
+                </a>
+                <a href="/hidden-gems" class="glass-card rounded-2xl p-5 hover:border-orange-500/30 transition-all group">
+                    <div class="text-3xl mb-2">💎</div>
+                    <h3 class="font-medium mb-1">Hidden Gems</h3>
+                    <p class="text-white/40 text-xs">Discover underrated India</p>
+                </a>
+                <a href="/planner" class="glass-card rounded-2xl p-5 hover:border-orange-500/30 transition-all group">
+                    <div class="text-3xl mb-2">✈️</div>
+                    <h3 class="font-medium mb-1">Plan a Trip</h3>
+                    <p class="text-white/40 text-xs">Generate your next itinerary</p>
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-black/40 border-t border-white/10 py-8 px-4 text-center">
+    <p class="text-white/30 text-xs">© 2025 MoodTravel India · All destinations within India 🇮🇳</p>
+</footer>
+
+</body>
+</html>
