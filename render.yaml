@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: moodtravel-ai
+    runtime: docker
+    repo: https://github.com/gaurav2k5/MoodTravel-AI
+    branch: main
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xmx256m
