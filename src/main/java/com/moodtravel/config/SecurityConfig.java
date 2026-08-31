@@ -65,7 +65,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // Public resources
                 .requestMatchers(
-                    "/", "/login", "/register",
+                    "/", "/login/**", "/register/**",
                     "/destinations", "/destinations/**",
                     "/hidden-gems",
                     "/css/**", "/js/**", "/images/**",
@@ -74,16 +74,6 @@ public class SecurityConfig {
                 ).permitAll()
                 // All other endpoints require login
                 .anyRequest().authenticated()
-            )
-            // Form-based login
-            .formLogin(form -> form
-                .loginPage("/login")
-                .loginProcessingUrl("/login")
-                .usernameParameter("email")
-                .passwordParameter("password")
-                .defaultSuccessUrl("/dashboard", true)
-                .failureUrl("/login?error=true")
-                .permitAll()
             )
             // Logout
             .logout(logout -> logout
