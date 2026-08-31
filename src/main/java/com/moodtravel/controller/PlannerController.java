@@ -56,7 +56,7 @@ public class PlannerController {
         // Clamp days to sane range
         int finalDays = Math.max(1, Math.min(days, 21));
 
-        String itinerary = tripService.generateItinerary(destination, finalDays, budget);
+        String itinerary = tripService.generateItinerary(destination, finalDays, budget, mood);
 
         model.addAttribute("destinations", destinationService.getAllDestinations());
         model.addAttribute("generatedItinerary", itinerary);

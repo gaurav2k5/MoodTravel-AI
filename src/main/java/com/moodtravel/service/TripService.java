@@ -22,6 +22,9 @@ public class TripService {
     @Autowired
     private DestinationService destinationService;
 
+    @Autowired
+    private AiService aiService;
+
     /**
      * Retrieve all saved trips for a user.
      */
@@ -60,7 +63,16 @@ public class TripService {
      * @param budget          LOW / MEDIUM / HIGH
      * @return HTML-friendly itinerary string
      */
-    public String generateItinerary(String destinationName, int days, String budget) {
+    public String generateItinerary(String destinationName, int days, String budget, String mood) {
+        // Try calling the AI API first
+        String aiGeneratedItinerary = aiService.generateTripItinerary(destinationName, days, budget, mood);
+        
+        if (aiGeneratedItinerary != null && !aiGeneratedItinerary.trim().isEmpty()) {
+            return aiGeneratedItinerary;
+        }
+
+        System.out.println("AI Generation failed or API key not set. Falling back to static itinerary.");
+
         // Find matching destination data, fallback to generic if not found
         Optional<Destination> destOpt = destinationService.getAllDestinations().stream()
                 .filter(d -> d.getName().equalsIgnoreCase(destinationName)
