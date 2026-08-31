@@ -10,14 +10,158 @@
     <style>
         * { font-family: 'Poppins', sans-serif; }
         .font-display { font-family: 'Playfair Display', serif; }
-        .hero-bg {
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+            background: #030712;
+        }
+        .hero-bg-image {
+            position: absolute; inset: 0;
             background-image:
-                linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 40%, rgba(0,0,0,0.7) 100%),
+                linear-gradient(180deg, rgba(3,7,18,0.55) 0%, rgba(3,7,18,0.25) 40%, rgba(3,7,18,0.85) 100%),
                 url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1600');
             background-size: cover;
             background-position: center 40%;
-            min-height: 100vh;
+            animation: heroBgZoom 25s ease-in-out infinite alternate;
         }
+        @keyframes heroBgZoom {
+            0%   { transform: scale(1);    }
+            100% { transform: scale(1.08); }
+        }
+
+        /* ---- Flight-path animation ---- */
+        .flight-animation {
+            position: absolute; inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .flight-animation svg { width: 100%; height: 100%; }
+
+        /* Dashed route draws in */
+        .flight-route {
+            stroke-dasharray: 12 8;
+            stroke-dashoffset: 0;
+            animation: dashScroll 40s linear infinite;
+        }
+        @keyframes dashScroll {
+            to { stroke-dashoffset: -2000; }
+        }
+
+        /* Airplane follows the path */
+        .airplane {
+            offset-path: path('M-40,420 C180,380 260,120 480,160 S740,400 900,260 S1100,80 1350,200 S1500,380 1600,300');
+            offset-rotate: auto;
+            animation: fly 14s linear infinite;
+            filter: drop-shadow(0 0 12px rgba(249,115,22,0.7));
+        }
+        @keyframes fly {
+            0%   { offset-distance: 0%;   opacity: 0; }
+            5%   { opacity: 1; }
+            90%  { opacity: 1; }
+            100% { offset-distance: 100%; opacity: 0; }
+        }
+
+        /* Glowing location pins */
+        .pin-glow {
+            animation: pinPulse 2.5s ease-in-out infinite;
+        }
+        .pin-glow:nth-child(2) { animation-delay: 0.4s; }
+        .pin-glow:nth-child(3) { animation-delay: 0.8s; }
+        .pin-glow:nth-child(4) { animation-delay: 1.2s; }
+        .pin-glow:nth-child(5) { animation-delay: 1.6s; }
+        @keyframes pinPulse {
+            0%, 100% { r: 4; opacity: 0.7; }
+            50%      { r: 7; opacity: 1;   }
+        }
+        .pin-ring {
+            animation: ringExpand 2.5s ease-out infinite;
+        }
+        .pin-ring:nth-child(2) { animation-delay: 0.4s; }
+        .pin-ring:nth-child(3) { animation-delay: 0.8s; }
+        .pin-ring:nth-child(4) { animation-delay: 1.2s; }
+        .pin-ring:nth-child(5) { animation-delay: 1.6s; }
+        @keyframes ringExpand {
+            0%   { r: 4;  opacity: 0.6; }
+            100% { r: 18; opacity: 0;   }
+        }
+
+        /* Floating travel icons */
+        .float-icon {
+            position: absolute;
+            font-size: 1.6rem;
+            opacity: 0.15;
+            pointer-events: none;
+            animation: floatBob 6s ease-in-out infinite;
+            z-index: 1;
+        }
+        .float-icon:nth-child(1) { top: 12%; left: 6%;  animation-duration: 5.5s; animation-delay: 0s;   }
+        .float-icon:nth-child(2) { top: 22%; right: 8%; animation-duration: 7s;   animation-delay: 1s;   }
+        .float-icon:nth-child(3) { top: 65%; left: 4%;  animation-duration: 6s;   animation-delay: 0.5s; }
+        .float-icon:nth-child(4) { top: 72%; right: 6%; animation-duration: 5s;   animation-delay: 1.5s; }
+        .float-icon:nth-child(5) { top: 40%; left: 10%; animation-duration: 8s;   animation-delay: 2s;   }
+        .float-icon:nth-child(6) { top: 30%; right: 12%;animation-duration: 6.5s; animation-delay: 0.8s; }
+        .float-icon:nth-child(7) { top: 82%; left: 14%; animation-duration: 7.5s; animation-delay: 1.2s; }
+        .float-icon:nth-child(8) { top: 55%; right: 4%; animation-duration: 5.8s; animation-delay: 0.3s; }
+        @keyframes floatBob {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25%      { transform: translateY(-18px) rotate(5deg); }
+            75%      { transform: translateY(12px) rotate(-3deg); }
+        }
+
+        /* Twinkling stars / particles */
+        .star {
+            position: absolute;
+            width: 2px; height: 2px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: twinkle 3s ease-in-out infinite;
+            z-index: 1;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.1; transform: scale(1); }
+            50%      { opacity: 0.8; transform: scale(1.8); }
+        }
+
+        /* Scrolling destination ticker */
+        .ticker-strip {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            overflow: hidden;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            z-index: 2;
+            padding: 10px 0;
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: tickerScroll 35s linear infinite;
+        }
+        @keyframes tickerScroll {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-item {
+            flex-shrink: 0;
+            padding: 0 28px;
+            white-space: nowrap;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 0.05em;
+        }
+        .ticker-dot {
+            display: inline-block;
+            width: 4px; height: 4px;
+            background: #f97316;
+            border-radius: 50%;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        /* ---- Existing styles (preserved & enhanced) ---- */
         .glass-nav {
             background: rgba(0,0,0,0.3);
             backdrop-filter: blur(10px);
@@ -37,13 +181,36 @@
         .mood-btn:hover { transform: scale(1.08); border-color: rgba(249,115,22,0.7); }
         .btn-primary { background: linear-gradient(135deg, #f97316, #dc2626); transition: all 0.3s; }
         .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,0.45); }
+        .btn-glow {
+            position: relative;
+        }
+        .btn-glow::after {
+            content: '';
+            position: absolute; inset: -3px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #f97316, #dc2626);
+            opacity: 0;
+            filter: blur(14px);
+            z-index: -1;
+            transition: opacity 0.4s;
+        }
+        .btn-glow:hover::after { opacity: 0.6; }
         .dest-img { height: 200px; object-fit: cover; transition: transform 0.4s; }
         .dest-card:hover .dest-img { transform: scale(1.05); }
         @keyframes fadeUp { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
         .fade-up-1 { animation: fadeUp 0.8s ease 0.1s forwards; opacity:0; }
         .fade-up-2 { animation: fadeUp 0.8s ease 0.3s forwards; opacity:0; }
         .fade-up-3 { animation: fadeUp 0.8s ease 0.5s forwards; opacity:0; }
+        .fade-up-4 { animation: fadeUp 0.8s ease 0.7s forwards; opacity:0; }
         section { scroll-margin-top: 80px; }
+
+        /* Gradient text helper */
+        .text-gradient {
+            background: linear-gradient(135deg, #fb923c, #f43f5e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
     </style>
 </head>
 <body class="bg-gray-950 text-white">
@@ -77,23 +244,68 @@
     </div>
 </nav>
 
-<!-- ===== HERO ===== -->
-<section class="hero-bg flex items-center justify-center text-center px-4 pt-20" id="hero">
-    <div class="max-w-4xl py-32">
+<!-- ===== HERO with TRAVEL ANIMATION ===== -->
+<section class="hero-section flex items-center justify-center text-center px-4 pt-20" id="hero">
+    <!-- Slow-zooming background -->
+    <div class="hero-bg-image"></div>
+
+    <!-- Floating travel icons -->
+    <div class="float-icon">🧭</div>
+    <div class="float-icon">🧳</div>
+    <div class="float-icon">📸</div>
+    <div class="float-icon">🌏</div>
+    <div class="float-icon">🗺️</div>
+    <div class="float-icon">⛰️</div>
+    <div class="float-icon">🏖️</div>
+    <div class="float-icon">🪂</div>
+
+    <!-- Twinkling stars (generated via JS below) -->
+    <div id="stars-container" style="position:absolute;inset:0;pointer-events:none;z-index:1;"></div>
+
+    <!-- SVG Flight-path animation -->
+    <div class="flight-animation">
+        <svg viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <!-- Curved dashed flight route -->
+            <path class="flight-route"
+                  d="M-40,420 C180,380 260,120 480,160 S740,400 900,260 S1100,80 1350,200 S1500,380 1600,300"
+                  fill="none" stroke="rgba(249,115,22,0.2)" stroke-width="2" />
+
+            <!-- Glowing pin rings (expand & fade) -->
+            <circle class="pin-ring" cx="480" cy="160" r="4"  fill="none" stroke="#f97316" stroke-width="1.5" />
+            <circle class="pin-ring" cx="900" cy="260" r="4"  fill="none" stroke="#f97316" stroke-width="1.5" />
+            <circle class="pin-ring" cx="1350" cy="200" r="4" fill="none" stroke="#f97316" stroke-width="1.5" />
+
+            <!-- Solid glowing pin dots -->
+            <circle class="pin-glow" cx="480"  cy="160" r="4" fill="#f97316" />
+            <circle class="pin-glow" cx="900"  cy="260" r="4" fill="#f97316" />
+            <circle class="pin-glow" cx="1350" cy="200" r="4" fill="#f97316" />
+
+            <!-- Pin labels -->
+            <text x="480" y="145" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="10" font-family="Poppins">Delhi</text>
+            <text x="900" y="245" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="10" font-family="Poppins">Jaipur</text>
+            <text x="1350" y="185" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="10" font-family="Poppins">Goa</text>
+        </svg>
+
+        <!-- Airplane emoji following the path -->
+        <div class="airplane" style="position:absolute;top:0;left:0;font-size:1.8rem;">✈️</div>
+    </div>
+
+    <!-- Hero content -->
+    <div class="max-w-4xl py-32 relative z-10">
         <div class="fade-up-1">
-            <span class="bg-orange-500/20 border border-orange-400/30 text-orange-300 text-xs px-4 py-1.5 rounded-full uppercase tracking-widest">
-                🌟 AI-Powered India Travel
+            <span class="bg-orange-500/20 border border-orange-400/30 text-orange-300 text-xs px-4 py-1.5 rounded-full uppercase tracking-widest inline-flex items-center gap-2">
+                <span style="display:inline-block;animation:floatBob 2s ease-in-out infinite;">🌟</span> AI-Powered India Travel
             </span>
         </div>
         <h1 class="font-display text-5xl md:text-7xl text-white font-bold mt-6 leading-tight fade-up-2">
-            Travel India Based<br><em class="text-orange-400">on Your Mood</em>
+            Travel India Based<br><em class="text-gradient" style="-webkit-text-fill-color:transparent;">on Your Mood</em>
         </h1>
         <p class="text-white/70 text-lg md:text-xl mt-6 max-w-2xl mx-auto fade-up-3">
-            Discover India's most breathtaking destinations using intelligent mood-based travel planning. 
+            Discover India's most breathtaking destinations using intelligent mood-based travel planning.
             From Himalayan peaks to tropical backwaters — your perfect trip awaits.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center mt-10 fade-up-3">
-            <a href="/planner" class="btn-primary text-white font-semibold px-8 py-4 rounded-full text-base">
+            <a href="/planner" class="btn-primary btn-glow text-white font-semibold px-8 py-4 rounded-full text-base">
                 ✈️ Plan My Trip
             </a>
             <a href="/destinations" class="bg-white/10 border border-white/20 hover:bg-white/20 text-white font-medium px-8 py-4 rounded-full text-base transition-all">
@@ -101,23 +313,71 @@
             </a>
         </div>
 
-        <!-- Stats -->
-        <div class="flex gap-10 justify-center mt-16 fade-up-3">
+        <!-- Stats with counting animation -->
+        <div class="flex gap-10 justify-center mt-16 fade-up-4">
             <div>
-                <p class="text-3xl font-bold text-orange-400">20+</p>
+                <p class="text-3xl font-bold text-orange-400" data-count="20">20+</p>
                 <p class="text-white/50 text-xs uppercase tracking-wider">Destinations</p>
             </div>
             <div class="border-l border-white/10 pl-10">
-                <p class="text-3xl font-bold text-orange-400">6</p>
+                <p class="text-3xl font-bold text-orange-400" data-count="6">6</p>
                 <p class="text-white/50 text-xs uppercase tracking-wider">Mood Types</p>
             </div>
             <div class="border-l border-white/10 pl-10">
-                <p class="text-3xl font-bold text-orange-400">5+</p>
+                <p class="text-3xl font-bold text-orange-400" data-count="5">5+</p>
                 <p class="text-white/50 text-xs uppercase tracking-wider">Hidden Gems</p>
             </div>
         </div>
     </div>
+
+    <!-- Scrolling destination ticker -->
+    <div class="ticker-strip">
+        <div class="ticker-track">
+            <span class="ticker-item"><span class="ticker-dot"></span>Taj Mahal, Agra</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Backwaters, Kerala</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Ladakh, Himalayas</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Hawa Mahal, Jaipur</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Beaches, Goa</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Varanasi Ghats</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Munnar Tea Gardens</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Darjeeling Railways</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Rishikesh Adventures</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Andaman Islands</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Hampi Ruins</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Udaipur Lakes</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="ticker-item"><span class="ticker-dot"></span>Taj Mahal, Agra</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Backwaters, Kerala</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Ladakh, Himalayas</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Hawa Mahal, Jaipur</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Beaches, Goa</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Varanasi Ghats</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Munnar Tea Gardens</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Darjeeling Railways</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Rishikesh Adventures</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Andaman Islands</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Hampi Ruins</span>
+            <span class="ticker-item"><span class="ticker-dot"></span>Udaipur Lakes</span>
+        </div>
+    </div>
 </section>
+
+<!-- Stars + counter script -->
+<script>
+    // Generate twinkling star particles
+    (function() {
+        const c = document.getElementById('stars-container');
+        for (let i = 0; i < 50; i++) {
+            const s = document.createElement('div');
+            s.className = 'star';
+            s.style.top  = Math.random() * 100 + '%';
+            s.style.left = Math.random() * 100 + '%';
+            s.style.animationDelay    = (Math.random() * 4).toFixed(2) + 's';
+            s.style.animationDuration = (2 + Math.random() * 3).toFixed(2) + 's';
+            c.appendChild(s);
+        }
+    })();
+</script>
 
 <!-- ===== MOOD FINDER ===== -->
 <section class="py-24 px-4 bg-gray-900" id="mood">
