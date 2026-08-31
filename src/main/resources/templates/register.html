@@ -4,116 +4,212 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register – MoodTravel India</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * { font-family: 'Poppins', sans-serif; }
-        .font-display { font-family: 'Playfair Display', serif; }
-        .glass {
-            background: rgba(255,255,255,0.10);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255,255,255,0.25);
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f1923 0%, #1a1025 50%, #0f1923 100%);
+            overflow: hidden;
+            position: relative;
         }
-        .hero-bg {
-            background-image:
-                linear-gradient(135deg, rgba(10,40,80,0.75) 0%, rgba(120,40,10,0.60) 100%),
-                url('https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=1600');
-            background-size: cover;
-            background-position: center;
+
+        /* Animated background */
+        .bg-layer { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+        .bg-layer::before {
+            content: ''; position: absolute; width: 550px; height: 550px;
+            background: radial-gradient(circle, rgba(139,92,246,0.14) 0%, transparent 70%);
+            top: -80px; right: -100px; border-radius: 50%;
+            animation: orbFloat 14s ease-in-out infinite alternate;
         }
-        input:-webkit-autofill {
-            -webkit-box-shadow: 0 0 0 1000px rgba(255,255,255,0.05) inset !important;
-            -webkit-text-fill-color: white !important;
+        .bg-layer::after {
+            content: ''; position: absolute; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(249,115,22,0.12) 0%, transparent 70%);
+            bottom: -80px; left: -100px; border-radius: 50%;
+            animation: orbFloat 12s ease-in-out infinite alternate-reverse;
         }
-        .btn-gradient { background: linear-gradient(135deg, #f97316, #dc2626); transition: all 0.3s; }
-        .btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,0.4); }
-        @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
-        .fade-up { animation: fadeUp 0.7s ease forwards; }
+        @keyframes orbFloat {
+            0%   { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, -30px) scale(1.12); }
+        }
+
+        .float-emoji {
+            position: fixed; font-size: 1.4rem; opacity: 0.07;
+            pointer-events: none; z-index: 0;
+            animation: emojiDrift 8s ease-in-out infinite;
+        }
+        .float-emoji:nth-child(1) { top: 10%; left: 6%;  animation-duration: 7s; }
+        .float-emoji:nth-child(2) { top: 18%; right: 7%; animation-duration: 9s; animation-delay: 1s; }
+        .float-emoji:nth-child(3) { top: 72%; left: 5%;  animation-duration: 6.5s; animation-delay: 0.5s; }
+        .float-emoji:nth-child(4) { top: 78%; right: 6%; animation-duration: 8s; animation-delay: 1.5s; }
+        .float-emoji:nth-child(5) { top: 45%; left: 4%;  animation-duration: 7.5s; animation-delay: 0.8s; }
+        .float-emoji:nth-child(6) { top: 55%; right: 4%; animation-duration: 6s; animation-delay: 2s; }
+        @keyframes emojiDrift {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33%      { transform: translateY(-18px) rotate(6deg); }
+            66%      { transform: translateY(10px) rotate(-4deg); }
+        }
+
+        .register-wrapper {
+            position: relative; z-index: 1; width: 100%; max-width: 400px; padding: 20px;
+            animation: cardSlideUp 0.6s ease-out;
+        }
+        @keyframes cardSlideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .register-card {
+            background: linear-gradient(0deg, rgb(255,255,255) 0%, rgb(244,247,251) 100%);
+            border-radius: 40px; padding: 28px 32px;
+            border: 5px solid rgb(255,255,255);
+            box-shadow: rgba(180, 140, 255, 0.35) 0px 30px 30px -20px;
+        }
+
+        .logo-area { text-align: center; margin-bottom: 6px; }
+        .logo-area .emoji { font-size: 2rem; }
+        .logo-area .brand {
+            font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #1a1a2e; margin-top: 4px;
+        }
+        .logo-area .brand span { color: #f97316; }
+
+        .heading { text-align: center; font-weight: 900; font-size: 26px; color: #7c3aed; margin-top: 10px; }
+        .subheading { text-align: center; font-size: 11px; color: #aaa; margin-top: 3px; }
+
+        .form { margin-top: 16px; }
+        .form .input {
+            width: 100%; background: white; border: none;
+            padding: 14px 18px; border-radius: 18px; margin-top: 12px;
+            box-shadow: rgba(180, 140, 255, 0.25) 0px 8px 8px -5px;
+            border-inline: 2px solid transparent;
+            font-family: 'Poppins', sans-serif; font-size: 13px; color: #333;
+            transition: all 0.25s ease;
+        }
+        .form .input::placeholder { color: rgb(170, 170, 170); }
+        .form .input:focus {
+            outline: none; border-inline: 2px solid #7c3aed;
+            box-shadow: rgba(180, 140, 255, 0.4) 0px 10px 10px -5px;
+        }
+
+        .password-wrap { position: relative; margin-top: 12px; }
+        .password-wrap .input { margin-top: 0; padding-right: 48px; }
+        .toggle-pwd {
+            position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+            background: none; border: none; font-size: 1rem; cursor: pointer;
+            opacity: 0.4; transition: opacity 0.2s;
+        }
+        .toggle-pwd:hover { opacity: 0.8; }
+
+        .form .register-button {
+            display: block; width: 100%; font-weight: bold;
+            font-family: 'Poppins', sans-serif; font-size: 14px;
+            background: linear-gradient(45deg, #7c3aed 0%, #f97316 100%);
+            color: white; padding: 14px; margin: 18px auto 0;
+            border-radius: 18px;
+            box-shadow: rgba(180, 140, 255, 0.5) 0px 18px 10px -15px;
+            border: none; cursor: pointer;
+            transition: all 0.2s ease-in-out; letter-spacing: 0.5px;
+        }
+        .form .register-button:hover {
+            transform: scale(1.03);
+            box-shadow: rgba(180, 140, 255, 0.6) 0px 22px 10px -18px;
+        }
+        .form .register-button:active {
+            transform: scale(0.95);
+            box-shadow: rgba(180, 140, 255, 0.4) 0px 14px 10px -10px;
+        }
+
+        .agreement { display: block; text-align: center; margin-top: 18px; }
+        .agreement a { text-decoration: none; color: #f97316; font-size: 12px; font-weight: 500; transition: color 0.2s; }
+        .agreement a:hover { color: #dc2626; }
+        .agreement .muted { font-size: 12px; color: #aaa; }
+
+        .alert { padding: 10px 14px; border-radius: 14px; font-size: 12px; margin-top: 14px; display: flex; align-items: center; gap: 6px; }
+        .alert-error { background: #fff0f0; border: 1px solid #fecaca; color: #b91c1c; }
+        .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d; }
+
+        .back-link { display: block; text-align: center; margin-top: 14px; font-size: 11px; }
+        .back-link a { color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.2s; }
+        .back-link a:hover { color: rgba(255,255,255,0.7); }
+
+        /* Password strength indicator */
+        .strength-bar { height: 4px; border-radius: 2px; background: #eee; margin-top: 6px; overflow: hidden; }
+        .strength-fill { height: 100%; border-radius: 2px; transition: width 0.3s, background 0.3s; width: 0%; }
     </style>
 </head>
-<body class="hero-bg min-h-screen flex items-center justify-center p-4">
+<body>
+    <div class="bg-layer"></div>
+    <div class="float-emoji">🌏</div>
+    <div class="float-emoji">🏔️</div>
+    <div class="float-emoji">📸</div>
+    <div class="float-emoji">🧳</div>
+    <div class="float-emoji">✈️</div>
+    <div class="float-emoji">🧭</div>
 
-    <div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div class="absolute top-20 right-10 w-64 h-64 bg-orange-500 opacity-10 rounded-full blur-3xl"></div>
-        <div class="absolute bottom-20 left-10 w-96 h-96 bg-blue-700 opacity-10 rounded-full blur-3xl"></div>
-    </div>
-
-    <div class="w-full max-w-md fade-up">
-
-        <!-- Logo -->
-        <div class="text-center mb-8">
-            <div class="inline-flex items-center gap-2 mb-2">
-                <span class="text-3xl">🇮🇳</span>
-                <h1 class="font-display text-3xl text-white font-bold">MoodTravel India</h1>
-            </div>
-            <p class="text-orange-200 text-sm">Your journey begins here</p>
-        </div>
-
-        <!-- Glass Card -->
-        <div class="glass rounded-3xl p-8 shadow-2xl">
-            <h2 class="text-white text-2xl font-semibold mb-1">Create Account</h2>
-            <p class="text-white/60 text-sm mb-6">Join thousands of India explorers</p>
-
-            <!-- Alerts -->
-            <div th:if="${error}" class="bg-red-500/20 border border-red-400/40 text-red-200 rounded-xl px-4 py-3 mb-4 text-sm">
-                ⚠️ <span th:text="${error}"></span>
-            </div>
-            <div th:if="${success}" class="bg-green-500/20 border border-green-400/40 text-green-200 rounded-xl px-4 py-3 mb-4 text-sm">
-                ✅ <span th:text="${success}"></span>
+    <div class="register-wrapper">
+        <div class="register-card">
+            <div class="logo-area">
+                <div class="emoji">🇮🇳</div>
+                <div class="brand">MoodTravel <span>India</span></div>
             </div>
 
-            <form th:action="@{/register}" method="post" class="space-y-4">
+            <div class="heading">Create Account</div>
+            <p class="subheading">Join thousands of India explorers</p>
+
+            <div th:if="${error}" class="alert alert-error">⚠️ <span th:text="${error}"></span></div>
+            <div th:if="${success}" class="alert alert-success">✅ <span th:text="${success}"></span></div>
+
+            <form th:action="@{/register}" method="post" class="form">
                 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
 
-                <div>
-                    <label class="block text-white/70 text-xs font-medium mb-1 uppercase tracking-wider">Full Name</label>
-                    <input type="text" name="fullName" required placeholder="Aarav Sharma"
-                        class="w-full bg-white/10 border border-white/20 text-white placeholder-white/30
-                               rounded-xl px-4 py-3 focus:outline-none focus:border-orange-400
-                               transition-all text-sm" />
+                <input type="text" name="fullName" class="input" placeholder="Full Name" required />
+                <input type="email" name="email" class="input" placeholder="Email Address" required />
+
+                <div class="password-wrap">
+                    <input type="password" name="password" id="pwd" class="input" placeholder="Password (min. 6 chars)" required oninput="checkStrength(this.value)" />
+                    <button type="button" class="toggle-pwd" onclick="togglePwd('pwd')">👁</button>
+                </div>
+                <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+
+                <div class="password-wrap">
+                    <input type="password" name="confirmPassword" id="cpwd" class="input" placeholder="Confirm Password" required />
+                    <button type="button" class="toggle-pwd" onclick="togglePwd('cpwd')">👁</button>
                 </div>
 
-                <div>
-                    <label class="block text-white/70 text-xs font-medium mb-1 uppercase tracking-wider">Email Address</label>
-                    <input type="email" name="email" required placeholder="you@example.com"
-                        class="w-full bg-white/10 border border-white/20 text-white placeholder-white/30
-                               rounded-xl px-4 py-3 focus:outline-none focus:border-orange-400
-                               transition-all text-sm" />
-                </div>
-
-                <div>
-                    <label class="block text-white/70 text-xs font-medium mb-1 uppercase tracking-wider">Password</label>
-                    <input type="password" name="password" required placeholder="Min. 6 characters"
-                        class="w-full bg-white/10 border border-white/20 text-white placeholder-white/30
-                               rounded-xl px-4 py-3 focus:outline-none focus:border-orange-400
-                               transition-all text-sm" />
-                </div>
-
-                <div>
-                    <label class="block text-white/70 text-xs font-medium mb-1 uppercase tracking-wider">Confirm Password</label>
-                    <input type="password" name="confirmPassword" required placeholder="Repeat your password"
-                        class="w-full bg-white/10 border border-white/20 text-white placeholder-white/30
-                               rounded-xl px-4 py-3 focus:outline-none focus:border-orange-400
-                               transition-all text-sm" />
-                </div>
-
-                <button type="submit"
-                    class="btn-gradient w-full text-white font-semibold py-3 rounded-xl text-sm tracking-wide mt-2">
-                    Start Exploring India →
-                </button>
+                <button type="submit" class="register-button">Start Exploring India 🚀</button>
             </form>
 
-            <div class="mt-6 text-center">
-                <p class="text-white/50 text-sm">
-                    Already have an account?
-                    <a href="/login" class="text-orange-300 hover:text-orange-200 font-medium ml-1">Sign in</a>
-                </p>
-            </div>
+            <span class="agreement">
+                <span class="muted">Already have an account? </span>
+                <a href="/login">Sign in</a>
+            </span>
         </div>
 
-        <div class="text-center mt-4">
-            <a href="/" class="text-white/40 hover:text-white/70 text-xs transition-colors">← Back to Home</a>
-        </div>
+        <div class="back-link"><a href="/">← Back to Home</a></div>
     </div>
+
+    <script>
+        function togglePwd(id) {
+            const p = document.getElementById(id);
+            p.type = p.type === 'password' ? 'text' : 'password';
+        }
+        function checkStrength(val) {
+            const fill = document.getElementById('strengthFill');
+            let score = 0;
+            if (val.length >= 6) score++;
+            if (val.length >= 10) score++;
+            if (/[A-Z]/.test(val)) score++;
+            if (/[0-9]/.test(val)) score++;
+            if (/[^A-Za-z0-9]/.test(val)) score++;
+            const pct = Math.min(score * 20, 100);
+            const colors = ['#ef4444','#f97316','#eab308','#22c55e','#10b981'];
+            fill.style.width = pct + '%';
+            fill.style.background = colors[Math.min(score, 4)];
+        }
+    </script>
 </body>
 </html>

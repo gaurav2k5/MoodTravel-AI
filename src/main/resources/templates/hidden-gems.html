@@ -10,61 +10,106 @@
     <style>
         * { font-family: 'Poppins', sans-serif; }
         .font-display { font-family: 'Playfair Display', serif; }
-        .glass-nav { background: rgba(15,20,30,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.08); }
-        .gem-card { background: rgba(139,92,246,0.06); border: 1px solid rgba(139,92,246,0.2); transition: all 0.3s; }
-        .gem-card:hover { transform: translateY(-6px); background: rgba(139,92,246,0.12); border-color: rgba(139,92,246,0.4); box-shadow: 0 20px 40px rgba(139,92,246,0.15); }
-        .gem-img { height: 220px; object-fit: cover; transition: transform 0.4s; }
-        .gem-card:hover .gem-img { transform: scale(1.05); }
-        .btn-primary { background: linear-gradient(135deg, #f97316, #dc2626); transition: all 0.3s; }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,0.4); }
+        
+        body {
+            background: linear-gradient(135deg, #F8F9FD 0%, #f3e8ff 100%);
+            color: #1a1a2e;
+            min-height: 100vh;
+        }
+
+        .glass-nav { 
+            background: rgba(255,255,255,0.85); 
+            backdrop-filter: blur(16px); 
+            border-bottom: 1px solid rgba(255,255,255,0.8); 
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .gem-card { 
+            background: white; 
+            border-radius: 30px;
+            border: 4px solid white;
+            box-shadow: rgba(168, 85, 247, 0.15) 0px 20px 20px -15px;
+            transition: all 0.3s ease; 
+        }
+        .gem-card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: rgba(168, 85, 247, 0.3) 0px 30px 25px -15px;
+            border-color: #faf5ff;
+        }
+        .gem-img { 
+            border-radius: 24px; 
+            height: 240px; 
+            object-fit: cover; 
+            transition: transform 0.5s ease; 
+        }
+        .gem-card:hover .gem-img { transform: scale(1.03); }
+
+        .btn-primary { 
+            background: linear-gradient(45deg, #9333ea 0%, #d946ef 100%);
+            color: white;
+            transition: all 0.2s ease-in-out; 
+            box-shadow: rgba(168, 85, 247, 0.3) 0px 10px 10px -5px;
+        }
+        .btn-primary:hover { 
+            transform: scale(1.03); 
+            box-shadow: rgba(168, 85, 247, 0.5) 0px 15px 12px -10px; 
+        }
+
         .hero-gems {
-            background: linear-gradient(135deg, rgba(88,28,135,0.8), rgba(15,20,30,0.9)),
-                        url('https://images.unsplash.com/photo-1597843819547-6aee7b7cf5ac?w=1600');
-            background-size: cover;
-            background-position: center;
+            position: relative;
+            background: linear-gradient(135deg, #f8fafc 0%, #faf5ff 100%);
+            overflow: hidden;
+        }
+        .hero-gems::before {
+            content: '';
+            position: absolute;
+            width: 800px; height: 800px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+            top: -200px; right: -200px;
+            border-radius: 50%;
         }
     </style>
 </head>
-<body class="bg-gray-950 text-white min-h-screen">
+<body>
 
 <!-- NAVBAR -->
 <nav class="glass-nav fixed top-0 w-full z-50 px-6 py-4">
     <div class="max-w-7xl mx-auto flex items-center justify-between">
         <a href="/" class="flex items-center gap-2">
             <span class="text-xl">🇮🇳</span>
-            <span class="font-display text-lg font-bold">MoodTravel<span class="text-orange-400"> India</span></span>
+            <span class="font-display text-lg font-bold text-slate-800">MoodTravel<span class="text-orange-500"> India</span></span>
         </a>
         <div class="hidden md:flex items-center gap-5 text-sm font-medium">
-            <a href="/" class="text-white/60 hover:text-white transition-colors">Home</a>
-            <a href="/destinations" class="text-white/60 hover:text-white transition-colors">Destinations</a>
-            <a href="/hidden-gems" class="text-purple-400">Hidden Gems</a>
-            <a href="/planner" class="text-white/60 hover:text-white transition-colors">Trip Planner</a>
+            <a href="/" class="text-slate-500 hover:text-slate-800 transition-colors">Home</a>
+            <a href="/destinations" class="text-slate-500 hover:text-slate-800 transition-colors">Destinations</a>
+            <a href="/hidden-gems" class="text-purple-600 font-semibold">Hidden Gems</a>
+            <a href="/planner" class="text-slate-500 hover:text-slate-800 transition-colors">Trip Planner</a>
             <span sec:authorize="isAuthenticated()">
-                <a href="/dashboard" class="text-white/60 hover:text-white transition-colors">Dashboard</a>
+                <a href="/dashboard" class="text-slate-500 hover:text-slate-800 transition-colors">Dashboard</a>
             </span>
         </div>
         <div>
             <span sec:authorize="isAnonymous()">
-                <a href="/login" class="text-white/60 hover:text-white text-sm">Login</a>
-                <a href="/register" class="btn-primary text-white text-sm px-4 py-2 rounded-full font-medium ml-2">Join Free</a>
+                <a href="/login" class="text-slate-600 hover:text-slate-900 text-sm font-medium">Login</a>
+                <a href="/register" class="bg-purple-600 hover:bg-purple-700 text-white shadow-md text-sm px-5 py-2.5 rounded-full font-medium ml-3 transition-colors">Join Free</a>
             </span>
             <span sec:authorize="isAuthenticated()">
-                <a href="/logout" class="bg-white/10 hover:bg-white/20 text-white text-sm px-4 py-2 rounded-full transition-colors">Logout</a>
+                <a href="/logout" class="bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm px-4 py-2 rounded-full transition-colors font-medium">Logout</a>
             </span>
         </div>
     </div>
 </nav>
 
 <!-- HERO -->
-<section class="hero-gems pt-32 pb-16 px-4 text-center">
-    <div class="max-w-3xl mx-auto">
-        <span class="bg-purple-500/20 border border-purple-400/30 text-purple-300 text-xs px-4 py-1.5 rounded-full uppercase tracking-widest">
+<section class="hero-gems pt-36 pb-20 px-4 text-center">
+    <div class="max-w-3xl mx-auto relative z-10">
+        <span class="bg-purple-100 text-purple-600 text-xs px-4 py-1.5 rounded-full uppercase tracking-widest font-bold">
             Off the Beaten Path
         </span>
-        <h1 class="font-display text-5xl md:text-6xl font-bold mt-5 mb-4">
-            Hidden <em class="text-purple-400">Gems</em> of India
+        <h1 class="font-display text-5xl md:text-6xl font-bold mt-6 mb-4 text-slate-800">
+            Hidden <em class="text-purple-600 font-style-normal">Gems</em> of India
         </h1>
-        <p class="text-white/70 text-lg max-w-xl mx-auto">
+        <p class="text-slate-500 text-lg max-w-xl mx-auto font-medium">
             These breathtaking destinations remain India's best-kept secrets — 
             raw, authentic, and gloriously uncrowded.
         </p>
@@ -74,34 +119,34 @@
 <!-- GEMS GRID -->
 <main class="max-w-7xl mx-auto px-4 py-16">
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div th:each="gem : ${gems}" class="gem-card rounded-2xl overflow-hidden">
-            <div class="overflow-hidden relative">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div th:each="gem : ${gems}" class="gem-card p-4">
+            <div class="overflow-hidden relative rounded-[24px]">
                 <img class="gem-img w-full" th:src="${gem.imageUrl}" th:alt="${gem.name}" loading="lazy"
                      onerror="this.src='https://images.unsplash.com/photo-1566402441629-2b86d7d58a47?w=800'"/>
-                <div class="absolute top-3 right-3 bg-purple-600/80 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full">
+                <div class="absolute top-4 right-4 bg-white/90 text-purple-600 text-[10px] font-bold px-3 py-1.5 rounded-full shadow-sm backdrop-blur-md">
                     💎 Hidden Gem
                 </div>
             </div>
             <div class="p-6">
-                <h3 class="text-white font-bold text-xl mb-0.5" th:text="${gem.name}"></h3>
-                <p class="text-purple-400 text-xs mb-3" th:text="${gem.state}"></p>
-                <p class="text-white/65 text-sm leading-relaxed mb-4" th:text="${gem.description}"></p>
+                <h3 class="text-slate-800 font-bold text-2xl mb-1" th:text="${gem.name}"></h3>
+                <p class="text-purple-500 text-xs font-bold uppercase tracking-wider mb-4" th:text="${gem.state}"></p>
+                <p class="text-slate-500 text-sm leading-relaxed mb-5 font-medium" th:text="${gem.description}"></p>
 
                 <!-- Activities -->
-                <div class="flex flex-wrap gap-1.5 mb-4">
+                <div class="flex flex-wrap gap-2 mb-5">
                     <span th:each="act : ${gem.activities}"
-                          class="bg-purple-500/15 text-purple-300 text-xs px-2.5 py-0.5 rounded-full"
+                          class="bg-purple-50 text-purple-600 border border-purple-100 text-[10px] font-bold px-3 py-1 rounded-md uppercase tracking-wider"
                           th:text="${act}"></span>
                 </div>
 
-                <div class="flex items-center justify-between text-xs text-white/40 mb-4 pt-3 border-t border-white/10">
+                <div class="flex items-center justify-between text-xs font-medium text-slate-400 mb-6 pt-4 border-t border-slate-100">
                     <span>🗓 <span th:text="${gem.bestTime}"></span></span>
-                    <span class="text-green-400 font-medium" th:text="${gem.budgetRange}"></span>
+                    <span class="text-green-600 bg-green-50 px-3 py-1 rounded-md" th:text="${gem.budgetRange}"></span>
                 </div>
 
                 <a th:href="@{/planner(destination=${gem.name})}"
-                   class="btn-primary block text-center text-white text-sm font-semibold py-3 rounded-xl">
+                   class="btn-primary block text-center text-white text-sm font-semibold py-3.5 rounded-2xl">
                     Plan This Hidden Adventure →
                 </a>
             </div>
@@ -109,18 +154,23 @@
     </div>
 
     <!-- CTA -->
-    <div class="text-center mt-16 bg-gradient-to-r from-purple-900/30 to-orange-900/30 border border-white/10 rounded-2xl p-12">
-        <h2 class="font-display text-3xl font-bold mb-3">Ready to Explore India Off the Beaten Path?</h2>
-        <p class="text-white/60 mb-7">Plan your hidden gem adventure with our AI-powered trip planner</p>
-        <a href="/planner" class="btn-primary text-white font-semibold px-10 py-4 rounded-full text-base">
-            ✈️ Plan My Hidden Gem Trip
-        </a>
+    <div class="text-center mt-20 bg-white border-4 border-white shadow-xl rounded-[40px] p-16 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-purple-50 rounded-full blur-3xl -mr-20 -mt-20"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-orange-50 rounded-full blur-3xl -ml-20 -mb-20"></div>
+        
+        <div class="relative z-10">
+            <h2 class="font-display text-4xl font-bold mb-4 text-slate-800">Ready to Explore India Off the Beaten Path?</h2>
+            <p class="text-slate-500 mb-8 font-medium">Plan your hidden gem adventure with our AI-powered trip planner</p>
+            <a href="/planner" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold px-10 py-4 rounded-full text-base transition-colors shadow-lg">
+                ✈️ Plan My Hidden Gem Trip
+            </a>
+        </div>
     </div>
 </main>
 
 <!-- FOOTER -->
-<footer class="bg-black/40 border-t border-white/10 py-8 px-4 text-center">
-    <p class="text-white/30 text-xs">© 2025 MoodTravel India · All destinations within India 🇮🇳</p>
+<footer class="bg-white border-t border-slate-200 py-10 px-4 text-center mt-12">
+    <p class="text-slate-400 text-xs font-medium">© 2025 MoodTravel India · All destinations within India 🇮🇳</p>
 </footer>
 
 </body>
